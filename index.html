@@ -63,6 +63,11 @@
     
     .box-creme { background-color: var(--escola-creme); border: 1px solid #e8e3c7; border-left: 4px solid var(--escola-ouro); box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
 
+    /* MODAL CUSTOMIZADO (ALERTAS MODERNOS) */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(3px); }
+    .modal-custom { background: #fff; width: 90%; max-width: 450px; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.2); border-top: 6px solid var(--escola-laranja); animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+
     #printArea { display: none; }
     
     /* ======== ESTILOS DO CERTIFICADO IMPRESSO ======== */
@@ -79,27 +84,30 @@
 
       .cert-area-frente { position: absolute; top: 0; left: 0; width: 100%; padding-top: 105mm; text-align: center; }
       .cert-texto-top { font-family: 'Jost', sans-serif; font-size: 16pt; font-weight: 400 !important; color: #1a1a1a; margin-bottom: 8mm; }
-      .cert-nome { font-family: 'Vladimir Script', 'Great Vibes', cursive; font-size: 52pt; color: #7A242B !important; font-weight: 400 !important; margin-bottom: 8mm; line-height: 1; }
-      .cert-detalhes { font-family: 'Jost', sans-serif; font-size: 15pt; color: #1a1a1a; font-weight: 400 !important; line-height: 1.5; padding: 0 40mm; text-align: center; }
+      /* Alterado para preto absoluto (#000000) */
+      .cert-nome { font-family: 'Vladimir Script', 'Great Vibes', cursive; font-size: 52pt; color: #000000 !important; font-weight: 400 !important; margin-bottom: 8mm; line-height: 1; }
+      /* Alterado para preto absoluto (#000000) */
+      .cert-detalhes { font-family: 'Jost', sans-serif; font-size: 15pt; color: #000000 !important; font-weight: 400 !important; line-height: 1.5; padding: 0 40mm; text-align: center; }
       
       /* ASSINATURA ANTIGA (SÓ ALUNO) */
-      .assinatura-aluno { position: absolute; bottom: 16mm; right: 55mm; text-align: center; font-family: 'Jost', sans-serif; font-size: 12pt; font-weight: 400 !important; color: #1a1a1a; }
+      .assinatura-aluno { position: absolute; bottom: 16mm; right: 55mm; text-align: center; font-family: 'Jost', sans-serif; font-size: 12pt; font-weight: 400 !important; color: #000000; }
       
       /* ASSINATURA NOVA (COORDENADOR E ALUNO) - OCULTA NO ANTIGO */
       .assinaturas-novo { display: none !important; }
 
       .verso-container { padding: 15mm 20mm 6mm 20mm; font-family: 'Jost', sans-serif; font-weight: 400 !important; color: #1a1a1a; display: flex; flex-direction: column; height: 210mm; box-sizing: border-box; overflow: hidden; }
       
-      .tabela-notas { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 5mm; font-size: 10pt; background: transparent !important; }
-      .tabela-notas th, .tabela-notas td { border: 0.5pt solid #1a1a1a; padding: 1.5px 5px !important; text-align: center; font-weight: 400 !important; background: transparent !important; }
+      /* TABELA REDUZIDA PARA CABER MAIS DISCIPLINAS */
+      .tabela-notas { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 3mm; font-size: 8.5pt; background: transparent !important; }
+      .tabela-notas th, .tabela-notas td { border: 0.5pt solid #1a1a1a; padding: 1px 4px !important; text-align: center; font-weight: 400 !important; background: transparent !important; }
       .text-left { text-align: left !important; padding-left: 10px !important; }
 
       .tabela-notas thead th:first-child { text-align: center !important; padding-left: 0 !important; }
       .tabela-notas th:nth-child(1) { width: 34%; } .tabela-notas th:nth-child(2) { width: 11%; } .tabela-notas th:nth-child(3) { width: 11%; } .tabela-notas th:nth-child(4) { width: 11%; } .tabela-notas th:nth-child(5) { width: 11%; } .tabela-notas th:nth-child(6) { width: 11%; } .tabela-notas th:nth-child(7) { width: 11%; } 
 
       .rodape-footer { margin-top: auto; width: 100%; padding-top: 5mm !important; }
-      .tabela-totais { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 10.5pt; margin-bottom: 4mm; background: transparent !important; }
-      .tabela-totais td { padding: 4px 5px; font-weight: 400 !important; background: transparent !important; border: 0.5pt solid #1a1a1a !important; }
+      .tabela-totais { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 10pt; margin-bottom: 4mm; background: transparent !important; }
+      .tabela-totais td { padding: 3px 5px; font-weight: 400 !important; background: transparent !important; border: 0.5pt solid #1a1a1a !important; }
       .label-total { text-align: left !important; padding-left: 10px !important; width: 89%; }
       .valor-total { text-align: center !important; width: 11%; }
 
@@ -144,15 +152,15 @@
       
       body.layout-novo .cert-texto-top { display: none !important; }
 
-/* NOME DO ALUNO (LIMITE DO QUADRADO PRETO E ALINHAMENTO FIXO) */
+      /* NOME DO ALUNO (LIMITE DO QUADRADO PRETO E ALINHAMENTO FIXO) */
       body.layout-novo .cert-nome {
         position: absolute !important;
         top: 25mm !important; 
-        left: 140mm !important; /* Aumentado de 120 para 140: Cria uma "parede" invisível mais para a direita para não bater na arte */
+        left: 140mm !important;
         right: 12mm !important; 
         font-family: 'Cy Grotesk V3 Wide', 'Cy Grotesk Wide', sans-serif !important; 
         font-weight: 900 !important;
-        color: #3b3a3a !important; 
+        color: #000000 !important; /* PRETO ABSOLUTO */
         font-size: 26pt !important; 
         text-align: right !important; 
         line-height: 1.1 !important;
@@ -164,18 +172,18 @@
       body.layout-novo .cert-detalhes {
         position: absolute !important;
         top: 85mm !important; 
-        left: 140mm !important; /* Aumentado para 140mm: Agora o texto do meio NUNCA vai encostar na arte laranja */
+        left: 140mm !important;
         right: 12mm !important; 
         font-family: 'Cy Grotesk V3 Wide', 'Cy Grotesk Wide', sans-serif !important;
         font-size: 13pt !important;
         text-align: right !important; 
         padding: 0 !important;
         margin: 0 !important;
-        color: #4a4a4a !important;
+        color: #000000 !important; /* PRETO ABSOLUTO */
         line-height: 1.5 !important;
       }
       
-/* OCULTA ASSINATURA ANTIGA (SOMENTE ALUNO) */
+      /* OCULTA ASSINATURA ANTIGA (SOMENTE ALUNO) */
       body.layout-novo .assinatura-aluno { display: none !important; } 
       
       /* EXIBE A ASSINATURA NOVA (COORDENADOR NA ESQUERDA E ALUNO NA DIREITA) */
@@ -183,7 +191,7 @@
         display: flex !important;
         justify-content: space-between !important; 
         position: absolute !important;
-        bottom: 27mm !important; /* Desceu 1 centímetro inteiro (de 37mm para 27mm) */
+        bottom: 27mm !important;
         left: 140mm !important; 
         right: 12mm !important; 
       }
@@ -193,9 +201,8 @@
         text-align: left !important;
         font-family: 'Cy Grotesk V3 Wide', 'Cy Grotesk Wide', sans-serif !important;
         font-size: 10pt !important;
-        color: #1a1a1a !important;
+        color: #000000 !important;
         line-height: 1.2 !important;
-        /* Tirei o comando de maiúsculo daqui */
       }
 
       /* CAIXA DO ALUNO (TRAVADA À DIREITA) */
@@ -203,9 +210,8 @@
         text-align: right !important;
         font-family: 'Cy Grotesk V3 Wide', 'Cy Grotesk Wide', sans-serif !important;
         font-size: 10pt !important;
-        color: #1a1a1a !important;
+        color: #000000 !important;
         line-height: 1.2 !important;
-        /* Tirei o comando de maiúsculo daqui */
       }
       
       /* FORÇA APENAS OS NOMES A FICAREM MAIÚSCULOS */
@@ -224,7 +230,17 @@
   </style>
 </head>
 <body>
-<!-- PRELOADER DE IMAGENS PARA CORRIGIR O BUG DA TELA BRANCA NO CHROME -->
+  <!-- MODAL DE ALERTAS CUSTOMIZADO -->
+  <div id="modalAlerta" class="modal-overlay oculto">
+    <div class="modal-custom">
+      <div id="iconeAlerta"></div>
+      <h4 id="tituloAlerta" class="fw-bold text-dark mb-3">Atenção</h4>
+      <p id="textoAlerta" class="text-muted mb-4"></p>
+      <div id="botoesAlerta" class="d-flex justify-content-center gap-3"></div>
+    </div>
+  </div>
+
+  <!-- PRELOADER DE IMAGENS -->
   <div style="position: absolute; width: 0; height: 0; overflow: hidden; z-index: -1; opacity: 0;">
       <img src="https://i.postimg.cc/VNwGwdCP/Frente.jpg">
       <img src="https://i.postimg.cc/2ygGK6YS/Fundo.jpg">
@@ -241,6 +257,7 @@
       <div class="mb-4">
         <div class="input-group">
           <span class="input-group-text bg-light border-0"><i class="fas fa-lock text-muted"></i></span>
+          <!-- AQUI TAMBÉM TEM O GATILHO DE ENTER -->
           <input type="password" id="pass" class="form-control bg-light border-0 py-2" placeholder="Código Emissor" onkeypress="if(event.key==='Enter') login()">
         </div>
       </div>
@@ -290,7 +307,8 @@
           <div class="row g-3 align-items-end mb-4 bg-white p-4 rounded border shadow-sm">
             <div class="col-md-9">
               <label class="fw-bold mb-2 small text-muted text-uppercase letter-spacing">Matrícula do Aluno no Sistema</label>
-              <input type="number" id="mat" class="form-control form-control-lg bg-light border-0" placeholder="Digite a matrícula exata (Ex: 850)">
+              <!-- ADICIONADO O GATILHO DE ENTER AQUI -->
+              <input type="number" id="mat" class="form-control form-control-lg bg-light border-0" placeholder="Digite a matrícula exata (Ex: 850)" onkeypress="if(event.key==='Enter') buscar()">
             </div>
             <div class="col-md-3">
               <button class="btn btn-theme-primary w-100 fw-bold" style="height: 48px;" id="btnBuscar" onclick="buscar()"><i class="fas fa-search me-1"></i> BUSCAR DADOS</button>
@@ -452,6 +470,30 @@
     let dadosAtuais = null;
     let historicoData = [];
     let tipoAtual = 'normal'; 
+    let tempDadosReimpressao = null;
+
+    // ----- NOVO SISTEMA DE MODAIS (SUBSTITUI ALERTS) -----
+    function mostrarAlertaPersonalizado(titulo, mensagem, tipo, acaoSecundaria = null) {
+      document.getElementById('modalAlerta').classList.remove('oculto');
+      document.getElementById('tituloAlerta').innerText = titulo;
+      document.getElementById('textoAlerta').innerHTML = mensagem;
+
+      let icone = document.getElementById('iconeAlerta');
+      if(tipo === 'erro') icone.innerHTML = '<i class="fas fa-times-circle text-danger mb-3" style="font-size: 50px;"></i>';
+      else if(tipo === 'aviso') icone.innerHTML = '<i class="fas fa-exclamation-triangle text-warning mb-3" style="font-size: 50px;"></i>';
+      else if(tipo === 'sucesso') icone.innerHTML = '<i class="fas fa-check-circle text-success mb-3" style="font-size: 50px;"></i>';
+      else if(tipo === 'prompt') icone.innerHTML = '<i class="fas fa-question-circle text-primary mb-3" style="font-size: 50px;"></i>';
+      else icone.innerHTML = '<i class="fas fa-info-circle text-info mb-3" style="font-size: 50px;"></i>';
+
+      let botoesDiv = document.getElementById('botoesAlerta');
+      if (acaoSecundaria) {
+        botoesDiv.innerHTML = acaoSecundaria;
+      } else {
+        botoesDiv.innerHTML = `<button class="btn btn-theme-primary px-4 py-2 fw-bold" onclick="fecharAlerta()">Entendi</button>`;
+      }
+    }
+    function fecharAlerta() { document.getElementById('modalAlerta').classList.add('oculto'); }
+    // -----------------------------------------------------
 
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById("dataReg").value = new Date().toISOString().split('T')[0];
@@ -472,7 +514,7 @@
         });
         return await response.json();
       } catch (error) {
-        alert("Falha de conexão com o Banco de Dados. Verifique o link da API ou a internet.");
+        mostrarAlertaPersonalizado("Falha de Conexão", "Não foi possível conectar ao Banco de Dados. Verifique sua internet.", "erro");
         return { sucesso: false, msg: error.message };
       }
     }
@@ -505,6 +547,7 @@
       return `${partes[2]} de ${meses[parseInt(partes[1])-1]} de ${partes[0]}`;
     }
 
+    // Usado APENAS para limpar disciplinas agora. O curso puxa o nome original.
     function limparNome(n) {
       if(!n) return "";
       let limpo = n.toString().replace(/^CN\s*-\s*/i, '').replace(/\s*-\s*[A-Za-z]+$/i, '').trim();
@@ -528,21 +571,23 @@
 
     function login() {
       if(document.getElementById("pass").value === "1312892099") {
-        sessionStorage.setItem("logadoEduc", "true"); // SALVA A SESSÃO AQUI PARA NÃO DESLOGAR COM F5
+        sessionStorage.setItem("logadoEduc", "true"); 
         document.getElementById("userAtivo").innerText = "Emissor: Davi Felício";
         document.getElementById("telaLogin").classList.add("oculto");
         document.getElementById("telaPrincipal").classList.remove("oculto");
-      } else { alert("Código de acesso incorreto."); }
+      } else { 
+        mostrarAlertaPersonalizado("Acesso Negado", "Código de acesso incorreto.", "erro"); 
+      }
     }
 
     function sair() { 
-      sessionStorage.removeItem("logadoEduc"); // APAGA A SESSÃO ANTES DE SAIR
+      sessionStorage.removeItem("logadoEduc"); 
       location.reload(); 
     }
 
     async function buscar() {
       let m = document.getElementById("mat").value;
-      if(!m) return alert("Digite a matrícula.");
+      if(!m) return mostrarAlertaPersonalizado("Atenção", "Digite a matrícula do aluno.", "aviso");
       
       // LIMPEZA DOS CAMPOS DE DATA E REGISTRO PARA NÃO MISTURAR ALUNOS
       document.getElementById("dataIni").value = "";
@@ -562,7 +607,8 @@
         document.getElementById("infoCertificado").classList.remove("oculto");
         
         document.getElementById("resNomeUI").innerText = res.dados.nome.toUpperCase();
-        document.getElementById("resCursoUI").innerText = limparNome(res.dados.curso);
+        // NOME ORIGINAL DA PLANILHA PARA O CURSO
+        document.getElementById("resCursoUI").innerText = res.dados.curso;
         
         let mediaGeralNum = parseFloat(res.dados.mediaGeral.replace(',', '.'));
         let minMedia = parseInt(res.dados.matricula) < 1000 ? 5.0 : 6.0;
@@ -592,7 +638,7 @@
           </tr>`;
         });
         document.getElementById("corpoPreviewNotas").innerHTML = htmlPreview;
-      } else { alert(res.msg); }
+      } else { mostrarAlertaPersonalizado("Erro na Busca", res.msg, "erro"); }
     }
 
     async function salvarEEmitir(modeloEscolhido) {
@@ -600,7 +646,7 @@
       let dReg = document.getElementById("dataReg").value;
       let fl = document.getElementById("livroFl").value; let num = document.getElementById("registroNum").value;
       
-      if(!d1 || !d2 || !dReg || !fl || !num) return alert("Preencha todos os campos obrigatórios.");
+      if(!d1 || !d2 || !dReg || !fl || !num) return mostrarAlertaPersonalizado("Campos Pendentes", "Preencha todos os campos obrigatórios (Datas e Registro).", "aviso");
       
       let btnId = modeloEscolhido === 'antigo' ? 'btnEmitir1' : (modeloEscolhido === 'novo-com-fundo' ? 'btnEmitir2' : 'btnEmitir3');
       let btn = document.getElementById(btnId); 
@@ -616,14 +662,13 @@
 
       let registro = {
         emissor: "Davi Felício", matricula: dadosAtuais.matricula, aluno: dadosAtuais.nome,
-        curso: limparNome(dadosAtuais.curso), media: dadosAtuais.mediaGeral, fl: fl, numero: num,
+        curso: dadosAtuais.curso, media: dadosAtuais.mediaGeral, fl: fl, numero: num,
         dataIni: d1, dataFim: d2, dataLocal: locAutomated, tipo: tituloDoTipo
       };
 
       let res = await chamarAPI({ acao: "salvar", registro: registro });
 
-if (res.sucesso) {
-        // MUDANÇA: Mantém o botão em loading com a mensagem de preparação
+      if (res.sucesso) {
         btn.innerHTML = `<i class="fas fa-image fa-spin me-2"></i> PREPARANDO ARTE...`;
         
         document.body.classList.remove('layout-novo', 'sem-fundo');
@@ -635,11 +680,9 @@ if (res.sucesso) {
         
         prepararImpressao(d1, d2, dReg, fl, num, locAutomated, dadosAtuais, tipoAtual);
         
-        // Dá 2 segundos reais com a mensagem rodando para o Chrome carregar a imagem
         setTimeout(() => { 
           window.print(); 
           
-          // Só depois da impressão fechar, ele devolve a tela ao normal
           setTimeout(() => { 
             document.body.classList.remove('layout-novo', 'sem-fundo'); 
             document.getElementById('btnEmitir1').disabled = false;
@@ -650,7 +693,7 @@ if (res.sucesso) {
         }, 2000);
         
       } else {
-        alert("Erro ao registrar no banco: " + res.msg);
+        mostrarAlertaPersonalizado("Erro ao Salvar", "Ocorreu um erro ao registrar no banco: " + res.msg, "erro");
         document.getElementById('btnEmitir1').disabled = false;
         document.getElementById('btnEmitir2').disabled = false;
         document.getElementById('btnEmitir3').disabled = false;
@@ -696,16 +739,16 @@ if (res.sucesso) {
       let usandoNovoLayout = document.body.classList.contains('layout-novo');
 
       if (tipoDaVez === 'desistencia') {
-        document.getElementById("blocoDetalhesFrente").innerHTML = `o presente certificado referente à conclusão parcial do curso de ${limparNome(obj.curso)}, compreendendo exclusivamente as disciplinas concluídas no período de ${d1.split('-').reverse().join('/')} a ${df}, com carga horária total de ${totalChCalculado} horas.`;
+        document.getElementById("blocoDetalhesFrente").innerHTML = `o presente certificado referente à conclusão parcial do curso de ${obj.curso}, compreendendo exclusivamente as disciplinas concluídas no período de ${d1.split('-').reverse().join('/')} a ${df}, com carga horária total de ${totalChCalculado} horas.`;
         document.getElementById("blocoTotaisVerso").innerHTML = `<tr><td class="label-total">Carga Horária Total</td><td class="valor-total" id="vCH"></td></tr>`;
         document.getElementById("vCH").innerText = totalChCalculado;
         document.getElementById("txtCriterios").innerHTML = `O presente certificado refere-se às disciplinas efetivamente cursadas e concluídas pelo(a) aluno(a), conforme histórico acadêmico da instituição. A certificação foi emitida em decorrência da opção formal do(a) aluno(a)/responsável legal pela desistência das disciplinas remanescentes, razão pela qual não se aplicam os critérios de avaliação e aprovação previstos para a conclusão integral do curso.`;
       } else {
         
         if (usandoNovoLayout) {
-          document.getElementById("blocoDetalhesFrente").innerHTML = `A Educ Centro de Ensino Profissionalizante, no uso de suas atribuições, confere a certificação de Qualificação Profissional em <b>${limparNome(obj.curso)}</b>, por ter concluído com maestria este curso, ocorrido no período de ${d1.split('-').reverse().join('/')} a ${df}, totalizando ${obj.cargaHorariaTotal} horas de carga horária, obtendo média geral do curso de ${obj.mediaGeral} pontos.`;
+          document.getElementById("blocoDetalhesFrente").innerHTML = `A Educ Centro de Ensino Profissionalizante, no uso de suas atribuições, confere a certificação de Qualificação Profissional em <b>${obj.curso}</b>, por ter concluído com maestria este curso, ocorrido no período de ${d1.split('-').reverse().join('/')} a ${df}, totalizando ${obj.cargaHorariaTotal} horas de carga horária, obtendo média geral do curso de ${obj.mediaGeral} pontos.`;
         } else {
-          document.getElementById("blocoDetalhesFrente").innerHTML = `a certificação de Qualificação Profissional em ${limparNome(obj.curso)}, por ter concluído com maestria este curso, ocorrido no período de ${d1.split('-').reverse().join('/')} a ${df}, totalizando ${obj.cargaHorariaTotal} horas de carga horária, obtendo média geral do curso de ${obj.mediaGeral} pontos.`;
+          document.getElementById("blocoDetalhesFrente").innerHTML = `a certificação de Qualificação Profissional em ${obj.curso}, por ter concluído com maestria este curso, ocorrido no período de ${d1.split('-').reverse().join('/')} a ${df}, totalizando ${obj.cargaHorariaTotal} horas de carga horária, obtendo média geral do curso de ${obj.mediaGeral} pontos.`;
         }
 
         document.getElementById("blocoTotaisVerso").innerHTML = `<tr><td class="label-total">Carga Horária Total</td><td class="valor-total" id="vCH"></td></tr><tr><td class="label-total">Média Geral do Curso</td><td class="valor-total" id="vMedia"></td></tr>`;
@@ -756,12 +799,29 @@ if (res.sucesso) {
       let res = await chamarAPI({ acao: "buscar", matricula: l[2] });
 
       if(res.sucesso) {
+        tempDadosReimpressao = res.dados;
         let locCompleto = l[10];
         let dRegCalculada = new Date().toISOString().split('T')[0]; 
         let tipoNaReimpressao = (l[11] && l[11].includes("Desistência")) ? 'desistencia' : 'normal';
 
-        let layoutDesejado = prompt("QUAL MODELO DESEJA REIMPRIMIR? \nDigite 1 para: ARTE ANTIGA\nDigite 2 para: ARTE NOVA (Com Fundo)\nDigite 3 para: ARTE NOVA (Pré-Impresso/Sem Fundo)", "3");
-        
+        let acao = `
+          <div class="d-flex flex-column gap-2 w-100 mt-2">
+            <button class="btn btn-outline-secondary fw-bold py-2" onclick="executarReimpressao('1', ${i}, '${locCompleto}', '${dRegCalculada}', '${tipoNaReimpressao}')">1. ARTE ANTIGA</button>
+            <button class="btn btn-theme-primary fw-bold py-2" onclick="executarReimpressao('2', ${i}, '${locCompleto}', '${dRegCalculada}', '${tipoNaReimpressao}')">2. ARTE NOVA (Com Fundo)</button>
+            <button class="btn btn-outline-dark fw-bold py-2" onclick="executarReimpressao('3', ${i}, '${locCompleto}', '${dRegCalculada}', '${tipoNaReimpressao}')">3. ARTE NOVA (Pré-Impresso)</button>
+            <button class="btn btn-light border fw-bold py-2 mt-2" onclick="fecharAlerta()">Cancelar</button>
+          </div>
+        `;
+        mostrarAlertaPersonalizado("Reimpressão", "Qual modelo deseja reimprimir?", "prompt", acao);
+      } else {
+        mostrarAlertaPersonalizado("Erro", "Não foi possível buscar os dados do aluno para reimpressão.", "erro");
+      }
+    }
+
+    function executarReimpressao(layoutDesejado, i, locCompleto, dRegCalculada, tipoNaReimpressao) {
+        fecharAlerta();
+        let l = historicoData[i];
+
         document.body.classList.remove('layout-novo', 'sem-fundo');
         if (layoutDesejado === "2") {
             document.body.classList.add('layout-novo');
@@ -769,15 +829,15 @@ if (res.sucesso) {
             document.body.classList.add('layout-novo', 'sem-fundo');
         }
 
-        prepararImpressao(l[8], l[9], dRegCalculada, l[5], l[6], locCompleto, res.dados, tipoNaReimpressao);
+        prepararImpressao(l[8], l[9], dRegCalculada, l[5], l[6], locCompleto, tempDadosReimpressao, tipoNaReimpressao);
         
         let extract = locCompleto.replace('Aracaju, ', '').replace('.', '');
         document.getElementById("vDataRegistro").innerText = extract;
         
-        window.print();
-        
-        setTimeout(() => { document.body.classList.remove('layout-novo', 'sem-fundo'); }, 1000);
-      }
+        setTimeout(() => { 
+          window.print(); 
+          setTimeout(() => { document.body.classList.remove('layout-novo', 'sem-fundo'); }, 1000);
+        }, 500);
     }
 
     function editarHist(i) {
@@ -795,13 +855,27 @@ if (res.sucesso) {
       buscar();
     }
 
-    async function excluirHist(id) {
-      let senha = prompt("Acesso Restrito: Digite a senha do administrador para deletar o registro:");
+    function excluirHist(id) {
+      let acao = `
+          <input type="password" id="inputSenhaDelete" class="form-control mb-3 text-center fs-5" placeholder="Digite a senha" onkeypress="if(event.key==='Enter') confirmarExclusao('${id}')">
+          <div class="d-flex gap-2 w-100 justify-content-center">
+            <button class="btn btn-secondary px-4 fw-bold" onclick="fecharAlerta()">Cancelar</button>
+            <button class="btn btn-danger px-4 fw-bold" onclick="confirmarExclusao('${id}')">Excluir</button>
+          </div>
+      `;
+      mostrarAlertaPersonalizado("Exclusão de Registro", "Acesso Restrito: Digite a senha do administrador para deletar o registro permanentemente.", "aviso", acao);
+    }
+
+    async function confirmarExclusao(id) {
+      let senha = document.getElementById("inputSenhaDelete").value;
+      fecharAlerta();
       if(senha === "1312892099") {
         let res = await chamarAPI({ acao: "excluir", id: id });
         if(res.sucesso) carregarHistorico();
-        else alert("Erro ao deletar do banco.");
-      } else if(senha !== null) { alert("Senha incorreta."); }
+        else mostrarAlertaPersonalizado("Erro", "Erro ao deletar do banco.", "erro");
+      } else { 
+        mostrarAlertaPersonalizado("Acesso Negado", "Senha incorreta.", "erro"); 
+      }
     }
   </script>
 </body>
