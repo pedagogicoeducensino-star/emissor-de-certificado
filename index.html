@@ -739,7 +739,7 @@
       let usandoNovoLayout = document.body.classList.contains('layout-novo');
 
       if (tipoDaVez === 'desistencia') {
-        document.getElementById("blocoDetalhesFrente").innerHTML = `o presente certificado referente à conclusão parcial do curso de ${obj.curso}, compreendendo exclusivamente as disciplinas concluídas no período de ${d1.split('-').reverse().join('/')} a ${df}, com carga horária total de ${totalChCalculado} horas.`;
+        document.getElementById("blocoDetalhesFrente").innerHTML = `A Educ Centro de Ensino Profissionalizante, no uso de suas atribuições, confere o presente certificado referente à conclusão parcial do curso de ${obj.curso}, compreendendo exclusivamente as disciplinas concluídas no período de ${d1.split('-').reverse().join('/')} a ${df}, com carga horária total de ${totalChCalculado} horas.`;
         document.getElementById("blocoTotaisVerso").innerHTML = `<tr><td class="label-total">Carga Horária Total</td><td class="valor-total" id="vCH"></td></tr>`;
         document.getElementById("vCH").innerText = totalChCalculado;
         document.getElementById("txtCriterios").innerHTML = `O presente certificado refere-se às disciplinas efetivamente cursadas e concluídas pelo(a) aluno(a), conforme histórico acadêmico da instituição. A certificação foi emitida em decorrência da opção formal do(a) aluno(a)/responsável legal pela desistência das disciplinas remanescentes, razão pela qual não se aplicam os critérios de avaliação e aprovação previstos para a conclusão integral do curso.`;
